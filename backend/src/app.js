@@ -1,0 +1,24 @@
+import express from "express";
+import cookieParser from "cookie-parser";
+
+const app = express();
+
+app.use(express.json());
+app.use(cookieParser());
+
+app.get("/api/health", (request, response) => {
+  response.json({ message: "API is running" });
+});
+
+app.use((request, response) => {
+  response.status(404).json({ message: "Route not found" });
+});
+
+app.use((error, request, response, next) => {
+  console.error(error);
+  response.status(error.status || 500).json({
+    message: error.status ? error.message : "Something went wrong",
+  });
+});
+
+export default app;
